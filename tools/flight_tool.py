@@ -13,12 +13,12 @@ os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
 API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
 
-# Default origin when user says only destination, e.g. "Japan trip"
-# Change this if your default location is not Bangladesh/Dhaka.
-DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "BLR")
+# Default origin when user says only destination, e.g. "Bengaluru trip"
+# Change this if your default location is not Frankfurt.
+DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "FRA")
 
 
-BASE_URL = "https://api.aviationstack.com/v1/flights"
+BASE_URL = os.getenv("AVIATIONSTACK_BASE_URL", "http://api.aviationstack.com/v1/flights")
 
 
 AIRPORTS = airportsdata.load("IATA")
@@ -221,9 +221,9 @@ def resolve_location_to_iata(location: str):
     Converts country/city/airport/IATA into IATA code.
 
     Examples:
+    bangalore -> BLR
     Bangladesh -> DAC
     Japan -> NRT
-    Dhaka -> DAC
     Tokyo -> NRT
     DAC -> DAC
     """
